@@ -3,6 +3,20 @@
 All notable changes to this project are documented here. Format loosely
 follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.9.48] - 2026-12-04
+
+### Fixed
+- WiFi setup: pressing Back while connecting no longer leaves the network list stuck on
+  'Scan failed, retrying...' (TouchWifiProvisioner 1.7.2). The library is now pinned to that
+  commit in `platformio.ini` instead of following its `main` branch, so a cached older copy
+  can't be built by mistake.
+
+### Changed
+- The `cyd` and `d1mini` envs are pinned to pioarduino 54.03.21 (Arduino-ESP32 3.2.1,
+  ESP-IDF 5.4.2), the platform the earlier images were built with. Unpinned, PlatformIO used
+  whichever `espressif32` platform happened to be installed. The flash-page images in
+  `docs/firmware/` are rebuilt for all three boards.
+
 ## [0.9.44] - 2026-08-17
 
 ### Changed
